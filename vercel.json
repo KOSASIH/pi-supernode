@@ -19,14 +19,38 @@
     },
     "pidex_sdk": {
       "root": "pidex_sdk",
-      "runtime": "python"
+      "framework": "python"
     }
   },
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/api/ai/(.*)",
+      "destination": {
+        "service": "ai"
+      }
+    },
+    {
+      "source": "/api/pi-coin/(.*)",
+      "destination": {
+        "service": "pi-coin"
+      }
+    },
+    {
+      "source": "/api/pidex/(.*)",
+      "destination": {
+        "service": "pidex_sdk"
+      }
+    },
+    {
+      "source": "/api/(.*)",
       "destination": {
         "service": "app"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
       }
     }
   ]
